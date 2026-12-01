@@ -12,6 +12,7 @@ Arquivo com todos os desafios (teste): `?n=1` … `?n=8`, ou o ícone de arquivo
 - Palavras plenas aparecem como casas (uma por letra); artigos, preposições, contrações e o verbo de ligação aparecem só como um traço e se revelam no fim.
 - Acentos, cedilha, maiúsculas e hífen não contam na comparação (`tugurio` = `tugúrio`).
 - 6 erros por desafio. A **Dica** revela uma letra e conta como erro.
+- Palpite errado (palavra inteira) continua contando como erro, mas revela até 3 letras do próprio palpite: verde (sublinhada) = lugar certo, fica fixada; laranja (com ponto) = está na palavra em outro lugar, fica anotada sob a palavra. Verdes têm prioridade; letras repetidas seguem a regra do Wordle; sem acento/cedilha.
 - Desafio novo à meia-noite de Brasília (`America/Sao_Paulo`). Progresso e estatísticas ficam no `localStorage` do navegador (chaves `tintim:*`).
 - Som de máquina de escrever gerado na hora (Web Audio API), com botão para silenciar.
 

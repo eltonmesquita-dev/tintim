@@ -13,6 +13,8 @@
   --tin-cinza: #5f5d58;
   --tin-fio: #1d1d1b;
   --tin-suave: #c9c4b8;
+  --tin-verde: #2f6b3c;
+  --tin-laranja: #a94800;
   --tin-serif: 'Tin Caslon', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --tin-display: 'Tin Caslon Display', 'Tin Caslon', Georgia, serif;
   --tin-mono: 'Tin Courier', 'Courier New', monospace;
@@ -62,7 +64,7 @@
 .tin-app .tin-ornamento::after { content: ''; position: absolute; left: 50%; top: 50%; width: .7rem; height: .7rem; margin: -.35rem 0 0 -.35rem; background: var(--tin-papel); border: 1px solid var(--tin-fio); border-radius: 50%; box-shadow: 0 0 0 .25rem var(--tin-papel); }
 
 /* frase em lacunas */
-.tin-app .tin-frase { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .9rem .6rem; margin: 0 auto; max-width: 36rem; }
+.tin-app .tin-frase { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.55rem .6rem; margin: 0 auto; max-width: 36rem; }
 .tin-app .tin-tok { display: inline-flex; align-items: flex-end; }
 .tin-app .tin-pont { font-family: var(--tin-mono); font-size: calc(var(--tin-cel) * .8); line-height: 1; margin-left: .1rem; padding-bottom: .1rem; }
 .tin-app .tin-func { position: relative; display: inline-block; min-width: 1.6rem; height: var(--tin-cel); border-bottom: 2px solid var(--tin-tinta); }
@@ -179,3 +181,18 @@
   .tin-app *, .tin-app *::before, .tin-app *::after { animation: none !important; transition: none !important; }
 }
 .tin-app .tin-campo::-webkit-search-cancel-button, .tin-app .tin-campo::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+/* retorno de palpites: verde = no lugar (sublinhado), laranja = presente fora do lugar (ponto) */
+.tin-app .tin-palavra { position: relative; }
+.tin-app .tin-palavra:not(.tin-ok) .tin-cel.tin-verde { background: var(--tin-verde); color: #fff; border-color: var(--tin-verde); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tin-app .tin-palavra .tin-cel.tin-laranja { position: relative; color: var(--tin-laranja); border: 2px solid var(--tin-laranja); background: #fbf3ea; }
+.tin-app .tin-palavra .tin-cel.tin-laranja::after { content: ''; position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; border-radius: 50%; background: var(--tin-laranja); }
+.tin-app .tin-cel.tin-novo { animation: tin-marca .45s ease both; }
+@keyframes tin-marca { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: none; } }
+.tin-app .tin-presentes { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: center; gap: .3rem; margin-top: .15rem; pointer-events: none; }
+.tin-app .tin-presentes:empty { display: none; }
+.tin-app .tin-chip { position: relative; min-width: 1.05rem; padding: 0 .2rem; font-family: var(--tin-mono); font-weight: 700; font-size: .72rem; line-height: 1.15rem; text-transform: uppercase; text-align: center; color: var(--tin-laranja); border: 1px solid var(--tin-laranja); border-radius: 2px; background: #fbf3ea; }
+.tin-app .tin-chip::after { content: ''; position: absolute; top: 2px; right: 2px; width: 3px; height: 3px; border-radius: 50%; background: var(--tin-laranja); }
+.tin-app .tin-ex-cel { display: inline-grid; place-items: center; width: 1.3rem; height: 1.4rem; font-family: var(--tin-mono); font-weight: 700; font-size: .85rem; text-transform: uppercase; border: 1px solid var(--tin-tinta); vertical-align: middle; }
+.tin-app .tin-ex-cel.tin-verde { background: var(--tin-verde); color: #fff; border-color: var(--tin-verde); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.tin-app .tin-ex-cel.tin-laranja { width: 1.3rem; }

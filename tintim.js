@@ -140,6 +140,38 @@
     return toks;
   }
 
+  /* ---------- retorno de palpites (verde/laranja) ---------- */
+  function travadas(st) { return (st.fixas || []).concat(st.verdes || []); }
+  // Compara palpite e resposta (já normalizados) como o Wordle e escolhe
+  // até 3 letras NOVAS para revelar: primeiro verdes, depois laranjas.
+  function avaliar(palpite, certo, st) {
+    var trav = travadas(st), n = certo.length, resto = {}, k;
+    for (k = 0; k < n; k++) if (palpite[k] !== certo[k]) resto[certo[k]] = (resto[certo[k]] || 0) + 1;
+    var verdes = [], laranjasNovas = [], laranjasVelhas = [];
+    for (k = 0; k < n; k++) if (palpite[k] === certo[k] && trav.indexOf(k) < 0) verdes.push(k);
+    for (k = 0; k < n; k++) {
+      var l = palpite[k];
+      if (l !== certo[k] && resto[l] > 0) {
+        resto[l]--;
+        if (st.laranjas.indexOf(l) < 0 && laranjasNovas.every(function (q) { return palpite[q] !== l; })) laranjasNovas.push(k);
+        else laranjasVelhas.push(k);
+      }
+    }
+    var marcas = new Array(n).fill(null), usadas = 0;
+    verdes.forEach(function (q) { if (usadas < 3) { marcas[q] = 'v'; usadas++; } });
+    laranjasNovas.forEach(function (q) { if (usadas < 3) { marcas[q] = 'l'; usadas++; } });
+    return { marcas: marcas, novas: usadas };
+  }
+  // letras sabidamente presentes mas ainda sem lugar certo conhecido
+  function presentes(st, certo) {
+    var trav = travadas(st);
+    return st.laranjas.filter(function (l) {
+      var total = certo.split('').filter(function (c) { return c === l; }).length;
+      var achadas = trav.filter(function (k) { return certo[k] === l; }).length;
+      return total > achadas;
+    });
+  }
+
   /* ---------- aplicação ---------- */
   function Tintim(raiz, opcoes) {
     this.raiz = raiz;
@@ -181,10 +213,17 @@
         palavras: this.plenas.map(function () { return { ok: false, fixas: [], erros: 0, dicas: 0 }; })
       };
     }
+    // compatibilidade com progresso salvo antes das letras verdes/laranjas
+    salvo.palavras.forEach(function (st) {
+      if (!st.fixas) st.fixas = [];
+      if (!st.verdes) st.verdes = [];
+      if (!st.laranjas) st.laranjas = [];
+    });
     this.est = salvo;
+    this.marcas = this.plenas.map(function () { return null; });
     this.digitado = this.plenas.map(function (t, i) {
       var arr = new Array(letras(t.texto).length).fill('');
-      salvo.palavras[i].fixas.forEach(function (k) { arr[k] = letras(t.texto)[k]; });
+      travadas(salvo.palavras[i]).forEach(function (k) { arr[k] = letras(t.texto)[k]; });
       return arr;
     });
     this.ativa = this.proximaAberta(-1);
@@ -276,6 +315,7 @@
           if (pi > 0) b.appendChild(el('span', 'tin-hifen', '-'));
           for (var c = 0; c < p.length; c++) { var cel = el('span', 'tin-cel'); cel.dataset.k = k++; b.appendChild(cel); }
         });
+        var ch = el('span', 'tin-presentes'); ch.setAttribute('aria-hidden', 'true'); b.appendChild(ch);
         self.elPalavras.push(b);
         w.appendChild(b);
       }
@@ -363,19 +403,31 @@
       b.classList.toggle('tin-ok', st.ok);
       b.classList.toggle('tin-ativa', !fim && i === self.ativa);
       b.classList.toggle('tin-perdida', fim && !st.ok);
+      var marcas = self.marcas[i], aberta = !st.ok && !fim;
       for (var k = 0; k < cels.length; k++) {
         var ch;
         if (st.ok || fim) ch = visiveis[k];
         else ch = self.digitado[i][k] || '';
-        var fixa = st.fixas.indexOf(k) >= 0;
-        if (fixa && !st.ok && !fim) ch = visiveis[k];
+        var fixa = st.fixas.indexOf(k) >= 0, verde = st.verdes.indexOf(k) >= 0;
+        if ((fixa || verde) && aberta) ch = visiveis[k];
         cels[k].textContent = ch;
         cels[k].classList.toggle('tin-cheia', !!ch);
-        cels[k].classList.toggle('tin-fixa', fixa && !st.ok);
+        cels[k].classList.toggle('tin-fixa', fixa && aberta);
+        cels[k].classList.toggle('tin-verde', verde && aberta);
+        cels[k].classList.toggle('tin-laranja', aberta && !!marcas && marcas[k] === 'l');
+        cels[k].classList.toggle('tin-novo', aberta && !!marcas && !!marcas[k]);
       }
+      var pres = aberta ? presentes(st, certo) : [];
+      var chips = b.querySelector('.tin-presentes');
+      chips.innerHTML = '';
+      pres.forEach(function (l) { chips.appendChild(el('span', 'tin-chip', l)); });
       var desc = 'Palavra ' + (i + 1) + ' de ' + self.plenas.length + ', ' + certo.length + ' letras';
       if (st.ok || fim) desc += ': ' + t.texto;
-      else if (self.digitado[i].join('')) desc += ', digitado ' + self.digitado[i].join('');
+      else {
+        if (st.verdes.length) desc += ', letras no lugar certo: ' + st.verdes.slice().sort(function (a, c) { return a - c; }).map(function (q) { return certo[q] + ' na posição ' + (q + 1); }).join(', ');
+        if (pres.length) desc += ', letras presentes fora do lugar: ' + pres.join(', ');
+        if (self.digitado[i].join('')) desc += ', digitado ' + self.digitado[i].join('');
+      }
       if (i === self.ativa && !fim) desc += ' (selecionada)';
       b.setAttribute('aria-label', desc);
       b.disabled = fim || st.ok;
@@ -417,8 +469,13 @@
 
   Tintim.prototype.tecla = function (k) {
     if (this.est.status !== 'jogando' || this.ativa < 0) return;
-    var i = this.ativa, arr = this.digitado[i], fixas = this.est.palavras[i].fixas;
+    var i = this.ativa, arr = this.digitado[i], fixas = travadas(this.est.palavras[i]);
     if (k === 'enter') return this.enviar();
+    if (this.marcas[i]) { // depois de um palpite errado, a próxima tecla limpa as casas não fixadas
+      this.marcas[i] = null;
+      for (var z = 0; z < arr.length; z++) if (fixas.indexOf(z) < 0) arr[z] = '';
+      if (k === 'apagar') { Som.apagar(); this.atualizar(); return; }
+    }
     if (k === 'apagar') {
       for (var j = arr.length - 1; j >= 0; j--) {
         if (arr[j] && fixas.indexOf(j) < 0) { arr[j] = ''; Som.apagar(); this.aviso(''); this.atualizar(); return; }
@@ -451,9 +508,16 @@
     } else {
       st.erros++; this.est.erros++; Som.erro();
       this.sacudir(i);
+      var certo = letras(t.texto), av = avaliar(arr, certo, st);
+      av.marcas.forEach(function (m, q) {
+        if (m === 'v') st.verdes.push(q);
+        if (m === 'l' && st.laranjas.indexOf(arr[q]) < 0) st.laranjas.push(arr[q]);
+      });
+      this.marcas[i] = av.marcas;
       var restam = MAX_ERROS - this.est.erros;
-      this.aviso(restam > 0 ? 'Não é essa. ' + (restam === 1 ? 'Resta 1 erro.' : 'Restam ' + restam + ' erros.') : '');
-      for (var j = 0; j < arr.length; j++) if (st.fixas.indexOf(j) < 0) arr[j] = '';
+      var nv = av.marcas.filter(function (m) { return m === 'v'; }).length, nl = av.novas - nv;
+      var ganho = av.novas ? ' Você ganhou ' + [nv ? nv + (nv === 1 ? ' letra no lugar' : ' letras no lugar') : '', nl ? nl + (nl === 1 ? ' letra fora do lugar' : ' letras fora do lugar') : ''].filter(Boolean).join(' e ') + '.' : ' Nenhuma letra nova.';
+      this.aviso(restam > 0 ? 'Não é essa.' + ganho + ' ' + (restam === 1 ? 'Resta 1 erro.' : 'Restam ' + restam + ' erros.') : '');
       if (this.est.erros >= MAX_ERROS) { this.salvar(); return this.terminar(false); }
     }
     this.salvar(); this.atualizar();
@@ -463,11 +527,13 @@
     if (this.est.status !== 'jogando' || this.ativa < 0) return;
     var i = this.ativa, st = this.est.palavras[i], certo = letras(this.plenas[i].texto);
     var livres = [];
-    for (var k = 0; k < certo.length; k++) if (st.fixas.indexOf(k) < 0) livres.push(k);
+    var trav = travadas(st);
+    for (var k = 0; k < certo.length; k++) if (trav.indexOf(k) < 0) livres.push(k);
     if (livres.length <= 1) { this.aviso('Esta palavra já está quase toda revelada.'); return; }
     var pos = livres[0];
     // revela a primeira letra ainda não acertada no lugar
     for (var q = 0; q < livres.length; q++) if (this.digitado[i][livres[q]] !== certo[livres[q]]) { pos = livres[q]; break; }
+    if (this.marcas[i]) { this.marcas[i] = null; for (var z = 0; z < certo.length; z++) if (trav.indexOf(z) < 0) this.digitado[i][z] = ''; }
     st.fixas.push(pos); st.dicas++; st.erros++; this.est.erros++;
     this.digitado[i][pos] = certo[pos];
     Som.tecla();
@@ -621,6 +687,7 @@
       '<li>Cada palavra plena (substantivo, verbo, adjetivo…) aparece como <strong>casas, uma por letra</strong>.</li>' +
       '<li>Artigos, preposições e outras palavrinhas aparecem só como <strong>um traço</strong>; você não precisa preenchê-las, elas se revelam no fim.</li>' +
       '<li>Toque numa palavra para escolhê-la, digite e aperte <strong>Enviar</strong>. Acertou, ela fica gravada.</li>' +
+      '<li>Errou a palavra inteira? Você ganha até <strong>3 letras</strong> do seu palpite: <span class="tin-ex-cel tin-verde">a</span> <strong>verde</strong> (sublinhada) está no lugar certo e fica fixada (depois, digite só as casas vazias); <span class="tin-ex-cel tin-laranja">r</span> <strong>laranja</strong> (com ponto) existe na palavra, mas em outro lugar, e fica anotada embaixo dela.</li>' +
       '<li>Acentos, cedilha e hífen não importam: <em>tugurio</em> vale <em>tugúrio</em>.</li>' +
       '<li>Você tem <strong>' + MAX_ERROS + ' erros</strong>. A <strong>Dica</strong> revela uma letra e conta como um erro.</li>' +
       '<li>Em dúvida sobre uma palavra? Consulte o <strong>Dicionário</strong>.</li>' +
@@ -776,7 +843,7 @@
       var r = typeof alvo === 'string' ? document.querySelector(alvo) : alvo;
       return new Tintim(r, opcoes);
     },
-    _norm: norm, _analisar: analisar
+    _norm: norm, _analisar: analisar, _avaliar: avaliar
   };
 
   if (SCRIPT && SCRIPT.hasAttribute('data-auto')) {
