@@ -323,26 +323,43 @@
       frase.appendChild(w);
     });
     corpo.appendChild(frase);
-    // erros e ações
+    // erros (a Dica fica numa faixa própria, longe do teclado e do Enviar)
     var info = el('div', 'tin-info');
     this.elErros = el('div', 'tin-erros');
     this.elErros.setAttribute('role', 'status');
     info.appendChild(this.elErros);
-    this.btnDica = el('button', 'tin-btn tin-btn-linha', 'Dica');
-    this.btnDica.type = 'button';
-    this.btnDica.setAttribute('aria-label', 'Revelar uma letra da palavra selecionada (custa um erro)');
-    this.btnDica.addEventListener('click', function () { self.dica(); });
-    info.appendChild(this.btnDica);
     corpo.appendChild(info);
+    this.elDicaFaixa = el('div', 'tin-dica-faixa');
+    this.btnDica = el('button', 'tin-dica');
+    this.btnDica.type = 'button';
+    this.btnDica.innerHTML = '<span>Dica</span><span class="tin-dica-custo">(−1)</span>';
+    this.btnDica.setAttribute('aria-label', 'Pedir dica: revela uma letra da palavra selecionada e conta como um erro');
+    this.btnDica.setAttribute('title', 'Revela uma letra e conta como um erro');
+    this.btnDica.addEventListener('click', function () { self.dica(); });
+    this.elDicaFaixa.appendChild(this.btnDica);
+    this.elDicaConfirma = el('div', 'tin-dica-confirma');
+    this.elDicaConfirma.hidden = true;
+    this.elDicaConfirma.innerHTML = '<p class="tin-dica-explica">A dica revela uma letra da palavra selecionada e conta como um erro.</p>';
+    var ok = el('button', 'tin-dica-ok', 'Usar dica (−1)'); ok.type = 'button';
+    ok.setAttribute('aria-label', 'Confirmar dica: revela uma letra e conta como um erro');
+    ok.addEventListener('click', function () { self.aplicarDica(true); });
+    var no = el('button', 'tin-dica-nao', 'Agora não'); no.type = 'button';
+    no.addEventListener('click', function () { self.cancelarConfirmacaoDica(); });
+    var acoes = el('div', 'tin-dica-acoes'); acoes.appendChild(ok); acoes.appendChild(no);
+    this.elDicaConfirma.appendChild(acoes);
+    this.elDicaFaixa.appendChild(this.elDicaConfirma);
     this.elAviso = el('p', 'tin-aviso');
     this.elAviso.setAttribute('aria-live', 'polite');
     corpo.appendChild(this.elAviso);
     this.elFim = el('section', 'tin-fim');
     corpo.appendChild(this.elFim);
     r.appendChild(corpo);
-    // teclado
+    // faixa da Dica + teclado: a Dica fica acima das teclas, mas como texto, não como tecla
+    this.elTecBloco = el('div', 'tin-tec-bloco');
+    this.elTecBloco.appendChild(this.elDicaFaixa);
     this.elTeclado = this.criarTeclado();
-    r.appendChild(this.elTeclado);
+    this.elTecBloco.appendChild(this.elTeclado);
+    r.appendChild(this.elTecBloco);
     // rodapé
     var rod = el('footer', 'tin-rodape');
     rod.innerHTML = 'Dicionário: <a href="https://pt.wiktionary.org" target="_blank" rel="noopener">Wikcionário</a> em português, via <a href="https://kaikki.org/ptwiktionary/" target="_blank" rel="noopener">kaikki.org</a> (wiktextract), licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fontes Libre Caslon e Courier Prime (SIL OFL).';
@@ -382,7 +399,7 @@
       linha.forEach(function (k) {
         var b = el('button', 'tin-tecla' + (k.length > 1 ? ' tin-tecla-larga' : ''));
         b.type = 'button';
-        if (k === 'enter') { b.textContent = 'Enviar'; b.setAttribute('aria-label', 'Enviar palavra'); }
+        if (k === 'enter') { b.classList.add('tin-tecla-enviar'); b.innerHTML = '<span class="tin-enviar-txt"><span class="tin-enviar-marca" aria-hidden="true">↵</span>Enviar</span>'; b.setAttribute('aria-label', 'Enviar palavra'); }
         else if (k === 'apagar') { b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h11v13H9l-6-6.5z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>'; b.setAttribute('aria-label', 'Apagar'); }
         else b.textContent = k;
         b.addEventListener('pointerdown', function (e) { e.preventDefault(); });
@@ -437,13 +454,14 @@
     this.elErros.innerHTML = '<span class="tin-erros-rot">Erros</span>' + marcas;
     this.elErros.setAttribute('aria-label', this.est.erros + ' de ' + MAX_ERROS + ' erros usados');
     this.btnDica.disabled = fim;
-    this.elTeclado.classList.toggle('tin-oculto', fim);
+    if (fim) this.cancelarConfirmacaoDica();
+    this.elTecBloco.classList.toggle('tin-oculto', fim);
     this.avisarAltura();
   };
 
   Tintim.prototype.selecionar = function (i) {
     if (this.est.status !== 'jogando' || this.est.palavras[i].ok) return;
-    this.ativa = i; this.aviso(''); this.atualizar();
+    this.ativa = i; this.aviso(''); this.cancelarConfirmacaoDica(); this.atualizar();
   };
 
   Tintim.prototype.aviso = function (txt) { this.elAviso.textContent = txt; };
@@ -451,6 +469,7 @@
   Tintim.prototype.teclaFisica = function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!this.elModal.hidden) { if (e.key === 'Escape') this.fecharModal(); return; }
+    if (this.elDicaConfirma && !this.elDicaConfirma.hidden && e.key === 'Escape') { e.preventDefault(); this.cancelarConfirmacaoDica(); return; }
     var alvo = e.target;
     if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA')) return;
     var k = e.key;
@@ -469,6 +488,7 @@
 
   Tintim.prototype.tecla = function (k) {
     if (this.est.status !== 'jogando' || this.ativa < 0) return;
+    this.cancelarConfirmacaoDica();
     var i = this.ativa, arr = this.digitado[i], fixas = travadas(this.est.palavras[i]);
     if (k === 'enter') return this.enviar();
     if (this.marcas[i]) { // depois de um palpite errado, a próxima tecla limpa as casas não fixadas
@@ -525,6 +545,23 @@
 
   Tintim.prototype.dica = function () {
     if (this.est.status !== 'jogando' || this.ativa < 0) return;
+    if (store.get('dicaConfirmada') !== this.hoje) { this.pedirConfirmacaoDica(); return; }
+    this.aplicarDica(false);
+  };
+  Tintim.prototype.pedirConfirmacaoDica = function () {
+    this.elDicaConfirma.hidden = false;
+    this.btnDica.hidden = true;
+    var b = this.elDicaConfirma.querySelector('.tin-dica-ok');
+    if (b) b.focus();
+  };
+  Tintim.prototype.cancelarConfirmacaoDica = function () {
+    if (!this.elDicaConfirma || this.elDicaConfirma.hidden) return;
+    this.elDicaConfirma.hidden = true;
+    this.btnDica.hidden = false;
+  };
+  Tintim.prototype.aplicarDica = function (confirmou) {
+    if (this.est.status !== 'jogando' || this.ativa < 0) return;
+    if (confirmou) { store.set('dicaConfirmada', this.hoje); this.cancelarConfirmacaoDica(); }
     var i = this.ativa, st = this.est.palavras[i], certo = letras(this.plenas[i].texto);
     var livres = [];
     var trav = travadas(st);
@@ -689,7 +726,7 @@
       '<li>Toque numa palavra para escolhê-la, digite e aperte <strong>Enviar</strong>. Acertou, ela fica gravada.</li>' +
       '<li>Errou a palavra inteira? Você ganha até <strong>3 letras</strong> do seu palpite: <span class="tin-ex-cel tin-verde">a</span> <strong>verde</strong> (sublinhada) está no lugar certo e fica fixada (depois, digite só as casas vazias); <span class="tin-ex-cel tin-laranja">r</span> <strong>laranja</strong> (com ponto) existe na palavra, mas em outro lugar, e fica anotada embaixo dela.</li>' +
       '<li>Acentos, cedilha e hífen não importam: <em>tugurio</em> vale <em>tugúrio</em>.</li>' +
-      '<li>Você tem <strong>' + MAX_ERROS + ' erros</strong>. A <strong>Dica</strong> revela uma letra e conta como um erro.</li>' +
+      '<li>Você tem <strong>' + MAX_ERROS + ' erros</strong>. A <strong>Dica (−1)</strong>, o texto <em>Dica (−1)</em> acima do teclado, revela uma letra e conta como um erro. Para enviar o palpite, use a tecla <strong>↵ Enviar</strong> no teclado.</li>' +
       '<li>Em dúvida sobre uma palavra? Consulte o <strong>Dicionário</strong>.</li>' +
       '</ul><p class="tin-pequeno">Um desafio novo à meia-noite, horário de Brasília.</p>';
   };

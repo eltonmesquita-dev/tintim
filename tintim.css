@@ -92,13 +92,26 @@
 @keyframes tin-sacode { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 @keyframes tin-tinta { 0% { background: transparent; color: var(--tin-tinta); transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { background: var(--tin-tinta); color: var(--tin-papel); transform: rotateX(0); } }
 
-/* erros, dica, avisos */
-.tin-app .tin-info { display: flex; align-items: center; justify-content: space-between; max-width: 22rem; margin: 1.7rem auto 0; }
+/* erros, dica (secundária, longe do teclado), avisos */
+.tin-app .tin-info { display: flex; align-items: center; justify-content: center; margin: 1.7rem auto 0; }
 .tin-app .tin-erros { display: flex; align-items: center; gap: .4rem; }
 .tin-app .tin-erros-rot { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--tin-cinza); margin-right: .25rem; }
 .tin-app .tin-marca { width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid var(--tin-tinta); transition: background-color .3s ease, transform .3s ease; }
 .tin-app .tin-marca.tin-usada { background: var(--tin-tinta); }
 .tin-app .tin-aviso { min-height: 1.5em; margin: .8rem 0 0; text-align: center; font-style: italic; color: var(--tin-cinza); font-size: .95rem; }
+.tin-app .tin-dica-faixa { display: flex; justify-content: center; margin: 0 auto; padding: .25rem .4rem .2rem; min-height: 1.8rem; }
+.tin-app .tin-dica-faixa.tin-oculto, .tin-app .tin-dica[hidden], .tin-app .tin-dica-confirma[hidden] { display: none !important; }
+.tin-app .tin-dica { display: inline-flex; align-items: center; gap: .35rem; background: none; border: 0; padding: .2rem .15rem; color: var(--tin-cinza); font-family: var(--tin-serif); font-style: italic; font-size: .95rem; letter-spacing: 0; text-transform: none; cursor: pointer; border-radius: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tin-app .tin-dica:hover, .tin-app .tin-dica:focus-visible { color: var(--tin-tinta); }
+.tin-app .tin-dica:disabled { opacity: .35; cursor: default; text-decoration: none; }
+.tin-app .tin-dica svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tin-app .tin-dica-custo { font-style: normal; font-size: .78rem; letter-spacing: .04em; color: var(--tin-cinza); text-decoration: none; }
+.tin-app .tin-dica-confirma { max-width: 22rem; text-align: center; padding-bottom: .35rem; }
+.tin-app .tin-dica-explica { margin: 0 0 .45rem; font-style: italic; font-size: .95rem; color: var(--tin-cinza); }
+.tin-app .tin-dica-acoes { display: flex; gap: .9rem; justify-content: center; align-items: baseline; }
+.tin-app .tin-dica-ok, .tin-app .tin-dica-nao { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--tin-serif); }
+.tin-app .tin-dica-ok { font-style: italic; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tin-app .tin-dica-nao { font-size: .85rem; color: var(--tin-cinza); }
 .tin-app .tin-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.6rem; padding: .45rem 1.2rem; background: var(--tin-tinta); color: var(--tin-papel); border: 1px solid var(--tin-tinta); border-radius: 0; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
 .tin-app .tin-btn:hover { background: #3a3936; }
 .tin-app .tin-btn-linha { background: transparent; color: var(--tin-tinta); }
@@ -106,13 +119,18 @@
 .tin-app .tin-btn:disabled { opacity: .35; cursor: default; }
 .tin-app .tin-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; font: inherit; }
 
-/* teclado */
-.tin-app .tin-teclado { position: sticky; bottom: 0; padding: .6rem 0 max(.7rem, env(safe-area-inset-bottom)); background: var(--tin-papel); border-top: 1px solid var(--tin-suave); user-select: none; -webkit-user-select: none; transition: opacity .4s ease; }
-.tin-app .tin-teclado.tin-oculto { display: none; }
+/* teclado (a Dica fica na faixa de cima do bloco, como texto, não como tecla) */
+.tin-app .tin-tec-bloco { position: sticky; bottom: 0; z-index: 4; background: var(--tin-papel); border-top: 1px solid var(--tin-suave); padding: .15rem 0 max(.55rem, env(safe-area-inset-bottom)); }
+.tin-app .tin-tec-bloco.tin-oculto { display: none; }
+.tin-app .tin-teclado { padding: .15rem 0 0; background: transparent; border: 0; user-select: none; -webkit-user-select: none; }
 .tin-app .tin-tec-linha { display: flex; justify-content: center; gap: .3rem; margin-bottom: .35rem; }
 .tin-app .tin-tecla { flex: 1 1 0; max-width: 2.75rem; height: 3.1rem; display: grid; place-items: center; padding: 0; background: var(--tin-papel); border: 1px solid var(--tin-tinta); border-radius: .8rem; font-family: var(--tin-mono); font-weight: 700; font-size: 1.05rem; text-transform: uppercase; cursor: pointer; box-shadow: 0 2px 0 var(--tin-tinta); transition: transform .06s ease, box-shadow .06s ease, background-color .15s ease; touch-action: manipulation; }
 .tin-app .tin-tecla:active { transform: translateY(2px); box-shadow: 0 0 0 var(--tin-tinta); background: var(--tin-papel-2); }
 .tin-app .tin-tecla-larga { flex: 1.6 1 0; max-width: 4.6rem; border-radius: .8rem; font-size: .62rem; letter-spacing: .06em; }
+.tin-app .tin-tecla-enviar { flex: 2.1 1 0; max-width: 5.6rem; background: var(--tin-tinta); color: var(--tin-papel); border-color: var(--tin-tinta); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.tin-app .tin-tecla-enviar:active { background: #3a3936; }
+.tin-app .tin-enviar-txt { display: inline-flex; align-items: center; gap: .2rem; }
+.tin-app .tin-enviar-marca { font-size: 1.05rem; font-weight: 400; letter-spacing: 0; line-height: 1; }
 .tin-app .tin-tecla svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 @media (max-width: 380px) { .tin-app .tin-tecla { height: 2.8rem; font-size: .95rem; } .tin-app .tin-tec-linha { gap: .22rem; } .tin-app { padding: 0 .6rem; } }
 
