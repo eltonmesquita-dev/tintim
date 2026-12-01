@@ -41,61 +41,76 @@
     {
       "id": 4,
       "autor": "Redação do Tintim",
-      "descricao": "No descanso de quem nada tem a fazer, o parceiro do empreendimento comercial é um sujeito rude e ignorante, como se dizia dos habitantes de certa região da Grécia antiga.",
-      "frase": "[No] ócio, [o] sócio [do] negócio [é] beócio.",
+      "descricao": "Na terra que habitamos, aquele cuja fala é farta e fácil anda absorto em pensamentos.",
+      "frase": "[No] mundo, [o] facundo [é] meditabundo.",
       "glossario": {
-        "ócio": "tempo livre; folga, descanso, ociosidade.",
-        "sócio": "quem divide com outros as despesas e os lucros de uma empresa.",
-        "negócio": "empreendimento comercial; empresa.",
-        "beócio": "natural da Beócia, região da Grécia antiga; por extensão, pessoa inculta e boçal."
+        "facundo": "que fala com eloquência, com facilidade e fartura de palavras.",
+        "meditabundo": "absorto na meditação; pensativo (por extensão, moralmente abatido)."
       }
     },
     {
       "id": 5,
       "autor": "Redação do Tintim",
-      "descricao": "O bando de malfeitores saqueia a especiaria aromática, tirada do fruto de uma orquídea, na porção de terra cercada de água por todos os lados.",
-      "frase": "[A] quadrilha pilha [a] baunilha [na] ilha.",
+      "descricao": "O moço que não poupa palavras é enganador, e de uma perspicácia viva.",
+      "frase": "[O] rapaz loquaz [é] falaz [e] sagaz.",
       "glossario": {
-        "quadrilha": "bando de ladrões ou malfeitores (também a dança das festas juninas).",
-        "pilha": "do verbo pilhar: saqueia, rouba.",
-        "baunilha": "essência aromática extraída da vagem de uma orquídea (Vanilla).",
-        "ilha": "porção de terra cercada de água por todos os lados."
+        "loquaz": "que fala muito; verboso.",
+        "falaz": "enganador, ilusório, falso.",
+        "sagaz": "perspicaz, astuto."
       }
     },
     {
       "id": 6,
       "autor": "Redação do Tintim",
-      "descricao": "O versejador bobalhão proíbe o regime alimentar do esportista.",
-      "frase": "[O] poeta pateta veta [a] dieta [do] atleta.",
+      "descricao": "A homenagem devida àquele que a urna consagrou inspira desconfiança.",
+      "frase": "[O] preito [do] eleito [é] suspeito.",
       "glossario": {
-        "poeta": "quem escreve versos.",
-        "pateta": "tolo, bobo, bobalhão.",
-        "veta": "do verbo vetar: proíbe, impede por veto.",
-        "dieta": "regime especial de alimentação.",
-        "atleta": "quem pratica esporte."
+        "preito": "homenagem, tributo de veneração; também a vassalagem devida a um senhor.",
+        "eleito": "aquele que foi escolhido, sobretudo numa eleição."
       }
     },
     {
       "id": 7,
       "autor": "Redação do Tintim",
-      "descricao": "O aborrecimento da idade avançada é a repetição monótona de sempre a mesma coisa.",
-      "frase": "[A] chatice [da] velhice [é a] mesmice.",
+      "descricao": "O texto jamais ouvido pertence ao sábio que foi desterrado.",
+      "frase": "[O] escrito inaudito [é do] erudito proscrito.",
       "glossario": {
-        "chatice": "aborrecimento, amolação; coisa chata.",
-        "velhice": "idade avançada; condição de quem é velho.",
-        "mesmice": "falta de variação; marasmo, rotina monótona."
+        "inaudito": "que nunca se ouviu; extraordinário, incrível.",
+        "erudito": "que tem erudição; sábio.",
+        "proscrito": "que foi banido, desterrado, exilado."
       }
     },
     {
       "id": 8,
       "autor": "Redação do Tintim",
-      "descricao": "Na comemoração grande e animada, o pequeno ser humano faz oscilar a barriga volumosa.",
-      "frase": "[Na] festança, [a] criança balança [a] pança.",
+      "descricao": "No lugar recolhido, o mal que se atribui ao mau-olhado é um assombro para o homem de vida santa.",
+      "frase": "[No] recanto, [o] quebranto [é um] espanto [ao] santo.",
       "glossario": {
-        "festança": "festa grande e muito animada.",
-        "criança": "ser humano de pouca idade; menino ou menina.",
-        "balança": "do verbo balançar: faz oscilar, sacode de um lado para o outro.",
-        "pança": "barriga grande, barrigão."
+        "quebranto": "na crença popular, mal causado pelo mau-olhado; por extensão, grande abatimento.",
+        "recanto": "canto escondido; lugar recolhido.",
+        "espanto": "assombro, pasmo."
+      }
+    },
+    {
+      "id": 9,
+      "autor": "Redação do Tintim",
+      "descricao": "No conjunto de tudo o que existe, a linha de poema daquele que mudou de crença é hostil.",
+      "frase": "[No] universo, [o] verso [do] converso [é] adverso.",
+      "glossario": {
+        "verso": "linha de um poema; também o lado de trás de uma folha.",
+        "converso": "aquele que adotou uma nova crença; o convertido (outrora, também o leigo que servia no convento).",
+        "adverso": "contrário, hostil, desfavorável."
+      }
+    },
+    {
+      "id": 10,
+      "autor": "Redação do Tintim",
+      "descricao": "A promessa feita à divindade pelo fiel desconhecido vem de muito longe.",
+      "frase": "[O] voto [do] devoto ignoto [é] remoto.",
+      "glossario": {
+        "voto": "promessa solene feita a Deus (também o sufrágio numa eleição).",
+        "ignoto": "desconhecido, obscuro, de quem pouco se sabe.",
+        "remoto": "distante no tempo ou no espaço; longínquo."
       }
     }
   ]

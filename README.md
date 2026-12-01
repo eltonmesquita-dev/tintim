@@ -5,7 +5,7 @@ Jogo diário de palavras em português do Brasil. Todo dia, uma **descrição** 
 > *Uma musácea autocrática ventila um réptil.* → **A banana tirana abana o iguana.**
 
 Página de teste: https://eltonmesquita-dev.github.io/tintim/
-Arquivo com todos os desafios (teste): `?n=1` … `?n=8`, ou o ícone de arquivo no cabeçalho.
+Arquivo com todos os desafios (teste): `?n=1` … `?n=10`, ou o ícone de arquivo no cabeçalho.
 
 ## Como funciona
 
