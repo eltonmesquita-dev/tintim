@@ -1,0 +1,102 @@
+{
+  "inicio": "2026-12-01",
+  "fuso": "America/Sao_Paulo",
+  "_comoEditar": "Na 'frase', palavras entre colchetes [ ] são funcionais (artigos, preposições, contrações, conjunções, verbo de ligação): aparecem só como uma linha e se revelam no fim. As demais são palavras plenas, que o jogador precisa digitar. A pontuação fica fora dos colchetes. O 'glossario' aparece depois que o desafio termina.",
+  "desafios": [
+    {
+      "id": 1,
+      "autor": "Elton Mesquita",
+      "descricao": "Na habitação rústica e pobre, o som abafado e de baixo volume como um cochicho de várias pessoas juntas, produzido por um deus romano, significa uma previsão do futuro.",
+      "frase": "[No] tugúrio, [o] murmúrio [de] Mercúrio [é] augúrio.",
+      "glossario": {
+        "tugúrio": "habitação humilde, choupana; abrigo.",
+        "murmúrio": "som baixo e contínuo de vozes; sussurro.",
+        "Mercúrio": "deus romano do comércio e mensageiro dos deuses (o Hermes grego).",
+        "augúrio": "presságio, prognóstico, agouro."
+      }
+    },
+    {
+      "id": 2,
+      "autor": "Elton Mesquita",
+      "descricao": "Pra estupidez, o pudor é [astúcia maldosa] [dissimulada e oculta]",
+      "frase": "[Pra] estultícia, [a] pudicícia [é] malícia sub-reptícia.",
+      "glossario": {
+        "estultícia": "estupidez, tolice, qualidade do estulto.",
+        "pudicícia": "pudor, castidade, qualidade do que é pudico.",
+        "malícia": "astúcia maldosa; inclinação para o mal.",
+        "sub-reptícia": "feita às escondidas, com dissimulação."
+      }
+    },
+    {
+      "id": 3,
+      "autor": "Elton Mesquita",
+      "descricao": "O doce restaura a saúde do padre no período político repressivo.",
+      "frase": "[A] rapadura cura [o] cura [na] ditadura.",
+      "glossario": {
+        "rapadura": "doce sólido de caldo de cana, típico do Nordeste.",
+        "cura": "(verbo) restabelece a saúde; (substantivo) padre, pároco.",
+        "ditadura": "regime de governo autoritário."
+      }
+    },
+    {
+      "id": 4,
+      "autor": "Redação do Tintim",
+      "descricao": "No descanso de quem nada tem a fazer, o parceiro do empreendimento comercial é um sujeito rude e ignorante, como se dizia dos habitantes de certa região da Grécia antiga.",
+      "frase": "[No] ócio, [o] sócio [do] negócio [é] beócio.",
+      "glossario": {
+        "ócio": "tempo livre; folga, descanso, ociosidade.",
+        "sócio": "quem divide com outros as despesas e os lucros de uma empresa.",
+        "negócio": "empreendimento comercial; empresa.",
+        "beócio": "natural da Beócia, região da Grécia antiga; por extensão, pessoa inculta e boçal."
+      }
+    },
+    {
+      "id": 5,
+      "autor": "Redação do Tintim",
+      "descricao": "O bando de malfeitores saqueia a especiaria aromática, tirada do fruto de uma orquídea, na porção de terra cercada de água por todos os lados.",
+      "frase": "[A] quadrilha pilha [a] baunilha [na] ilha.",
+      "glossario": {
+        "quadrilha": "bando de ladrões ou malfeitores (também a dança das festas juninas).",
+        "pilha": "do verbo pilhar: saqueia, rouba.",
+        "baunilha": "essência aromática extraída da vagem de uma orquídea (Vanilla).",
+        "ilha": "porção de terra cercada de água por todos os lados."
+      }
+    },
+    {
+      "id": 6,
+      "autor": "Redação do Tintim",
+      "descricao": "O versejador bobalhão proíbe o regime alimentar do esportista.",
+      "frase": "[O] poeta pateta veta [a] dieta [do] atleta.",
+      "glossario": {
+        "poeta": "quem escreve versos.",
+        "pateta": "tolo, bobo, bobalhão.",
+        "veta": "do verbo vetar: proíbe, impede por veto.",
+        "dieta": "regime especial de alimentação.",
+        "atleta": "quem pratica esporte."
+      }
+    },
+    {
+      "id": 7,
+      "autor": "Redação do Tintim",
+      "descricao": "O aborrecimento da idade avançada é a repetição monótona de sempre a mesma coisa.",
+      "frase": "[A] chatice [da] velhice [é a] mesmice.",
+      "glossario": {
+        "chatice": "aborrecimento, amolação; coisa chata.",
+        "velhice": "idade avançada; condição de quem é velho.",
+        "mesmice": "falta de variação; marasmo, rotina monótona."
+      }
+    },
+    {
+      "id": 8,
+      "autor": "Redação do Tintim",
+      "descricao": "Na comemoração grande e animada, o pequeno ser humano faz oscilar a barriga volumosa.",
+      "frase": "[Na] festança, [a] criança balança [a] pança.",
+      "glossario": {
+        "festança": "festa grande e muito animada.",
+        "criança": "ser humano de pouca idade; menino ou menina.",
+        "balança": "do verbo balançar: faz oscilar, sacode de um lado para o outro.",
+        "pança": "barriga grande, barrigão."
+      }
+    }
+  ]
+}
