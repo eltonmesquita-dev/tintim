@@ -1,0 +1,650 @@
+{
+ "inicio": "2026-12-01",
+ "fuso": "America/Sao_Paulo",
+ "_comoEditar": "Na 'frase', palavras entre colchetes [ ] são funcionais (artigos, preposições, contrações, conjunções, verbo de ligação): aparecem só como uma linha e se revelam no fim. As demais são palavras plenas, que o jogador precisa digitar. A pontuação fica fora dos colchetes. O 'glossario' aparece depois que o desafio termina.",
+ "desafios": [
+  {
+   "id": 1,
+   "autor": "Elton Mesquita",
+   "descricao": "Na habitação rústica e pobre, o som abafado e de baixo volume como um cochicho de várias pessoas juntas, produzido por um deus romano, significa uma previsão do futuro.",
+   "frase": "[No] tugúrio, [o] murmúrio [de] Mercúrio [é] augúrio.",
+   "glossario": {
+    "tugúrio": "habitação humilde, choupana; abrigo.",
+    "murmúrio": "som baixo e contínuo de vozes; sussurro.",
+    "Mercúrio": "deus romano do comércio e mensageiro dos deuses (o Hermes grego).",
+    "augúrio": "presságio, prognóstico, agouro."
+   },
+   "pistas": [
+    "substantivo; do latim tugurium, de tegere, \"cobrir\"",
+    "substantivo; parente de um verbo que imita o próprio som (mur-mur)",
+    "nome próprio; também é planeta e metal líquido",
+    "substantivo; dos áugures, sacerdotes romanos que liam o voo das aves"
+   ],
+   "leques": {
+    "tugúrio": [
+     "espúrio",
+     "telúrio",
+     "injúrio",
+     "apiário"
+    ],
+    "murmúrio": [
+     "perjúrio",
+     "saltério",
+     "martírio",
+     "mistério"
+    ],
+    "Mercúrio": [
+     "perjúrio",
+     "cinábrio",
+     "arbítrio",
+     "calvário"
+    ],
+    "augúrio": [
+     "espúrio",
+     "delírio",
+     "lunário",
+     "império"
+    ]
+   },
+   "trechos": [
+    "habitação rústica e pobre",
+    "som abafado e de baixo volume como um cochicho de várias pessoas juntas",
+    "um deus romano",
+    "uma previsão do futuro"
+   ],
+   "verbetes": {
+    "espúrio": "não genuíno; suposto, hipotético",
+    "telúrio": "elemento químico de símbolo Te, semimetal raro",
+    "injúrio": "o mesmo que injurioso; ofensivo (forma antiga, usada por Filinto Elísio)",
+    "apiário": "lugar onde se criam abelhas; colmeal",
+    "perjúrio": "ação ou resultado de perjurar",
+    "saltério": "antigo instrumento de cordas dedilhadas, parecido com a cítara",
+    "martírio": "sofrimento ou suplício de mártir",
+    "mistério": "conjunto de doutrinas restritas aos iniciados",
+    "cinábrio": "o minério de mercúrio mais comum",
+    "arbítrio": "decisão dependente apenas da vontade; alvedrio",
+    "calvário": "monte onde Cristo foi crucificado; por extensão, sofrimento prolongado",
+    "delírio": "perturbação mórbida, passageira das faculdades mentais",
+    "lunário": "calendário lunar",
+    "império": "estado governado por um imperador ou uma imperatriz"
+   },
+   "rima": "urio"
+  },
+  {
+   "id": 2,
+   "autor": "Elton Mesquita",
+   "descricao": "Pra estupidez, o pudor é [astúcia maldosa] [dissimulada e oculta]",
+   "frase": "[Pra] estultícia, [a] pudicícia [é] malícia sub-reptícia.",
+   "glossario": {
+    "estultícia": "estupidez, tolice, qualidade do estulto.",
+    "pudicícia": "pudor, castidade, qualidade do que é pudico.",
+    "malícia": "astúcia maldosa; inclinação para o mal.",
+    "sub-reptícia": "feita às escondidas, com dissimulação."
+   },
+   "pistas": [
+    "substantivo; do latim stultitia, parente de \"estulto\"",
+    "substantivo; do latim pudicitia, parente de \"pudico\"",
+    "substantivo; \"mal\" + o sufixo -ícia",
+    "adjetivo feminino, com hífen; do latim subrepticius, \"tirado às escondidas\""
+   ],
+   "leques": {
+    "estultícia": [
+     "inimicícia",
+     "espurcícia",
+     "pastorícia",
+     "insolência"
+    ],
+    "pudicícia": [
+     "imperícia",
+     "icterícia",
+     "imundícia",
+     "adultícia"
+    ],
+    "malícia": [
+     "astúcia",
+     "argúcia",
+     "perícia",
+     "sevícia"
+    ],
+    "sub-reptícia": [
+     "alimentícia",
+     "obstetrícia",
+     "providência",
+     "dissonância"
+    ]
+   },
+   "trechos": [
+    "estupidez",
+    "pudor",
+    "astúcia maldosa",
+    "dissimulada e oculta"
+   ],
+   "verbetes": {
+    "inimicícia": "o mesmo que inimizade",
+    "espurcícia": "sujeira, imundicíe",
+    "pastorícia": "ofício de guardar e conduzir o gado",
+    "insolência": "qualidade ou caráter de insolente; atrevimento, ousadia, desaforo",
+    "imperícia": "falta de habilidade, competência ou experiência",
+    "icterícia": "amarelidão da pele e dos olhos, sinal de doença do fígado",
+    "imundícia": "sujidade, porcaria, falta de limpeza",
+    "adultícia": "predicativo ou estado de adulto",
+    "astúcia": "qualidade de alguém astuto, esperto, sagaz, inteligente, sábio",
+    "argúcia": "sutileza de raciocínio; agudeza de espírito",
+    "perícia": "habilidade, arte, engenho, execução correta por meio de conhecimento",
+    "sevícia": "ato ou efeito de seviciar",
+    "alimentícia": "relativo à alimentação",
+    "obstetrícia": "área da medicina que estuda a reprodução da mulher",
+    "providência": "medida que se toma para evitar um mal ou para corrigir uma situação irregular ou indesejável",
+    "dissonância": "conjunto de sons desagradáveis"
+   },
+   "rima": "icia"
+  },
+  {
+   "id": 3,
+   "autor": "Elton Mesquita",
+   "descricao": "O doce restaura a saúde do padre no período político repressivo.",
+   "frase": "[A] rapadura cura [o] cura [na] ditadura.",
+   "glossario": {
+    "rapadura": "doce sólido de caldo de cana, típico do Nordeste.",
+    "cura": "(verbo) restabelece a saúde; (substantivo) padre, pároco.",
+    "ditadura": "regime de governo autoritário."
+   },
+   "pistas": [
+    "substantivo; de \"rapar\" (raspar) o tacho",
+    "verbo na 3ª pessoa do singular; o que o médico faz (ou tenta fazer)",
+    "substantivo; a mesma palavra do verbo, só que de batina",
+    "substantivo; de \"ditador\", do latim dictator"
+   ],
+   "leques": {
+    "rapadura": [
+     "armadura",
+     "levedura",
+     "assadura",
+     "cozedura"
+    ],
+    "cura": [
+     "dura",
+     "jura",
+     "lura",
+     "oura"
+    ],
+    "ditadura": [
+     "brandura",
+     "andadura",
+     "matadura",
+     "picadura"
+    ]
+   },
+   "trechos": [
+    "O doce",
+    "restaura a saúde",
+    "padre",
+    "período político repressivo"
+   ],
+   "verbetes": {
+    "armadura": "vestimenta metálica dos antigos guerreiros",
+    "levedura": "fungo que provoca fermentação; fermento",
+    "assadura": "ato de assar",
+    "cozedura": "ato ou efeito de cozer",
+    "dura": "(verbo) persiste, perdura; (substantivo) duração",
+    "jura": "(verbo) faz juramento; (substantivo) juramento, promessa solene",
+    "lura": "toca, cova (de coelho, por exemplo)",
+    "oura": "tontura",
+    "brandura": "qualidade do que é brando",
+    "andadura": "modo de andar",
+    "matadura": "ferida que é causada pelo arreio em uma cavalgadura; ferida por roçamento continuado",
+    "picadura": "picada, sobretudo de inseto; ferroada"
+   },
+   "rima": "ura"
+  },
+  {
+   "id": 4,
+   "autor": "Redação do Tintim",
+   "descricao": "Na terra que habitamos, aquele cuja fala é farta e fácil anda absorto em pensamentos.",
+   "frase": "[No] mundo, [o] facundo [é] meditabundo.",
+   "glossario": {
+    "facundo": "que fala com eloquência, com facilidade e fartura de palavras.",
+    "meditabundo": "absorto na meditação; pensativo (por extensão, moralmente abatido)."
+   },
+   "pistas": [
+    "substantivo; do latim mundus",
+    "adjetivo; do latim facundus, parente de \"facúndia\"",
+    "adjetivo; \"meditar\" + o sufixo -bundo (como em moribundo)"
+   ],
+   "leques": {
+    "mundo": [
+     "fundo",
+     "lindo",
+     "pando",
+     "dondo"
+    ],
+    "facundo": [
+     "jucundo",
+     "jocundo",
+     "fecundo",
+     "rotundo"
+    ],
+    "meditabundo": [
+     "nauseabundo",
+     "despiciendo",
+     "contrabando",
+     "contrafundo"
+    ]
+   },
+   "trechos": [
+    "terra que habitamos",
+    "aquele cuja fala é farta e fácil",
+    "anda absorto em pensamentos"
+   ],
+   "verbetes": {
+    "fundo": "que tem profundidade; profundo",
+    "lindo": "bonito; belo; que tem beleza",
+    "pando": "cheio",
+    "dondo": "ameno, agradável, manso",
+    "jucundo": "feliz",
+    "jocundo": "agradável",
+    "fecundo": "que tem fecundidade, que se pode reproduzir facilmente, que pode criar bem",
+    "rotundo": "redondo",
+    "nauseabundo": "que causa náuseas",
+    "despiciendo": "digno de desdém, de desprezo",
+    "contrabando": "entrada ou saída ilegal de mercadorias de um país",
+    "contrafundo": "para baixo, rumo ao fundo"
+   },
+   "rima": "undo"
+  },
+  {
+   "id": 5,
+   "autor": "Redação do Tintim",
+   "descricao": "O moço que não poupa palavras é enganador, e de uma perspicácia viva.",
+   "frase": "[O] rapaz loquaz [é] falaz [e] sagaz.",
+   "glossario": {
+    "loquaz": "que fala muito; verboso.",
+    "falaz": "enganador, ilusório, falso.",
+    "sagaz": "perspicaz, astuto."
+   },
+   "pistas": [
+    "substantivo; do latim rapax, \"que arrebata\", \"que rouba\"",
+    "adjetivo; do latim loquax, de loqui, \"falar\"",
+    "adjetivo; do latim fallax, parente de \"falácia\"",
+    "adjetivo; do latim sagax, \"de faro apurado\""
+   ],
+   "leques": {
+    "rapaz": [
+     "cabaz",
+     "arcaz",
+     "knyaz",
+     "capaz"
+    ],
+    "loquaz": [
+     "mordaz",
+     "mendaz",
+     "sequaz",
+     "eficaz"
+    ],
+    "falaz": [
+     "veraz",
+     "salaz",
+     "minaz",
+     "tenaz"
+    ],
+    "sagaz": [
+     "vivaz",
+     "audaz",
+     "voraz",
+     "fugaz"
+    ]
+   },
+   "trechos": [
+    "moço",
+    "não poupa palavras",
+    "enganador",
+    "perspicácia viva"
+   ],
+   "verbetes": {
+    "cabaz": "cesto de verga, junco, etc., geralmente raso, com tampa e asa",
+    "arcaz": "arca grande com gavetões",
+    "knyaz": "título de nobreza de origem eslava; príncipe; duque",
+    "capaz": "que tem o conhecimento ou habilidade para fazer algo",
+    "mordaz": "corrosivo, destrutivo",
+    "mendaz": "diz-se daquele que falta com a verdade",
+    "sequaz": "que pertence ao mesmo grupo do líder",
+    "eficaz": "que produz o seu efeito",
+    "veraz": "que diz a verdade; em que há verdade; verídico",
+    "salaz": "impudico; propenso à luxúria; libertino",
+    "minaz": "ameaçador",
+    "tenaz": "muito aderente",
+    "vivaz": "ativo",
+    "audaz": "audacioso",
+    "voraz": "que devora",
+    "fugaz": "que foge com rapidez"
+   },
+   "rima": "az"
+  },
+  {
+   "id": 6,
+   "autor": "Redação do Tintim",
+   "descricao": "A homenagem devida àquele que a urna consagrou inspira desconfiança.",
+   "frase": "[O] preito [do] eleito [é] suspeito.",
+   "glossario": {
+    "preito": "homenagem, tributo de veneração; também a vassalagem devida a um senhor.",
+    "eleito": "aquele que foi escolhido, sobretudo numa eleição."
+   },
+   "pistas": [
+    "substantivo; do latim placitum; aparece na expressão \"render ...\"",
+    "particípio de \"eleger\", usado como substantivo",
+    "adjetivo; do latim suspectus, parente de \"suspeitar\""
+   ],
+   "leques": {
+    "preito": [
+     "pleito",
+     "fieito",
+     "treito",
+     "súdito"
+    ],
+    "eleito": [
+     "aceito",
+     "afeito",
+     "efeito",
+     "perito"
+    ],
+    "suspeito": [
+     "proveito",
+     "malfeito",
+     "estreito",
+     "trejeito"
+    ]
+   },
+   "trechos": [
+    "homenagem devida",
+    "àquele que a urna consagrou",
+    "inspira desconfiança"
+   ],
+   "verbetes": {
+    "pleito": "questão que se debate no tribunal",
+    "fieito": "planta pteridófita, feto",
+    "treito": "propenso",
+    "súdito": "diz-se daquele que está sob a vontade de outro",
+    "aceito": "acolhido",
+    "afeito": "acostumado",
+    "efeito": "estado permanente provocado por uma ação; consequência, resultado",
+    "perito": "que tem perícia",
+    "proveito": "vantagem, algo que se retira ou se ganha de uma situação",
+    "malfeito": "que não é feito com perfeição",
+    "estreito": "que tem pouca largura",
+    "trejeito": "gesto"
+   },
+   "rima": "eito"
+  },
+  {
+   "id": 7,
+   "autor": "Redação do Tintim",
+   "descricao": "O texto jamais ouvido pertence ao sábio que foi desterrado.",
+   "frase": "[O] escrito inaudito [é do] erudito proscrito.",
+   "glossario": {
+    "inaudito": "que nunca se ouviu; extraordinário, incrível.",
+    "erudito": "que tem erudição; sábio.",
+    "proscrito": "que foi banido, desterrado, exilado."
+   },
+   "pistas": [
+    "substantivo; particípio de \"escrever\"",
+    "adjetivo; in- + \"audito\" (ouvido, como em auditório)",
+    "substantivo; do latim eruditus, \"desbastado\", \"instruído\"",
+    "adjetivo; particípio de \"proscrever\""
+   ],
+   "leques": {
+    "escrito": [
+     "inédito",
+     "crédito",
+     "maldito",
+     "detrito"
+    ],
+    "inaudito": [
+     "insólito",
+     "infinito",
+     "descrito",
+     "expedito"
+    ],
+    "erudito": [
+     "emérito",
+     "acólito",
+     "ínclito",
+     "precito"
+    ],
+    "proscrito": [
+     "conscrito",
+     "prescrito",
+     "sânscrito",
+     "interdito"
+    ]
+   },
+   "trechos": [
+    "texto",
+    "jamais ouvido",
+    "sábio",
+    "foi desterrado"
+   ],
+   "verbetes": {
+    "inédito": "ainda não exposto ao público",
+    "crédito": "fé; convicção íntima da verdade de alguma coisa",
+    "maldito": "sinistro",
+    "detrito": "resto do que se gastou por atrito",
+    "insólito": "que não é habitual, incomum, raro",
+    "infinito": "que não tem fim ou limites",
+    "descrito": "contado ou representado em pormenores",
+    "expedito": "ativo",
+    "emérito": "aposentado",
+    "acólito": "aquele que recebeu a ordem do acolitato",
+    "ínclito": "egrégio",
+    "precito": "que, segundo certa doutrina, está de antemão condenado",
+    "conscrito": "alistado, recrutado",
+    "prescrito": "ordenado, mandado",
+    "sânscrito": "língua clássica da Índia antiga, litúrgica do hinduísmo",
+    "interdito": "que está sob interdição"
+   },
+   "rima": "ito"
+  },
+  {
+   "id": 8,
+   "autor": "Redação do Tintim",
+   "descricao": "No lugar recolhido, o mal que se atribui ao mau-olhado é um assombro para o homem de vida santa.",
+   "frase": "[No] recanto, [o] quebranto [é um] espanto [ao] santo.",
+   "glossario": {
+    "quebranto": "na crença popular, mal causado pelo mau-olhado; por extensão, grande abatimento.",
+    "recanto": "canto escondido; lugar recolhido.",
+    "espanto": "assombro, pasmo."
+   },
+   "pistas": [
+    "substantivo; re- + \"canto\" (o de esquina, não o de cantar)",
+    "substantivo; parente de \"quebrar\"; coisa de benzedeira",
+    "substantivo; parente de \"espantar\"",
+    "substantivo; do latim sanctus"
+   ],
+   "leques": {
+    "recanto": [
+     "recinto",
+     "jacinto",
+     "relento",
+     "talento"
+    ],
+    "quebranto": [
+     "esperanto",
+     "celacanto",
+     "desalento",
+     "labirinto"
+    ],
+    "espanto": [
+     "encanto",
+     "amianto",
+     "lamento",
+     "momento"
+    ],
+    "santo": [
+     "canto",
+     "manto",
+     "tanto",
+     "banto"
+    ]
+   },
+   "trechos": [
+    "lugar recolhido",
+    "mal que se atribui ao mau-olhado",
+    "assombro",
+    "homem de vida santa"
+   ],
+   "verbetes": {
+    "recinto": "área murada, por exemplo em volta de uma fábrica ou escola",
+    "jacinto": "planta bulbosa de flores perfumadas; também uma pedra preciosa",
+    "relento": "umidade da noite",
+    "talento": "engenho; uma habilidade especial de fazer algo",
+    "esperanto": "língua internacional criada por L. L. Zamenhof em 1887",
+    "celacanto": "peixe arcaico de nadadeiras lobadas, tido como \"fóssil vivo\"",
+    "desalento": "algo ou alguém sem alento",
+    "labirinto": "construção de caminhos intrincados, feita para desorientar quem entra",
+    "encanto": "fascinação, fascínio",
+    "amianto": "mineral fibroso e incombustível; asbesto",
+    "lamento": "lamentação",
+    "momento": "instante, espaço breve de tempo; ocasião",
+    "canto": "o ato de cantar",
+    "manto": "capa de grande cauda e roda, presa aos ombros, usado por soberanos, príncipes…",
+    "tanto": "em tal quantidade ou grau",
+    "banto": "relativo ou pertencente aos bantos"
+   },
+   "rima": "anto"
+  },
+  {
+   "id": 9,
+   "autor": "Redação do Tintim",
+   "descricao": "No conjunto de tudo o que existe, a linha de poema daquele que mudou de crença é hostil.",
+   "frase": "[No] universo, [o] verso [do] converso [é] adverso.",
+   "glossario": {
+    "verso": "linha de um poema; também o lado de trás de uma folha.",
+    "converso": "aquele que adotou uma nova crença; o convertido (outrora, também o leigo que servia no convento).",
+    "adverso": "contrário, hostil, desfavorável."
+   },
+   "pistas": [
+    "substantivo; do latim universus, \"tudo voltado para um só\"",
+    "substantivo; do latim versus, \"volta\" (a do arado no fim do sulco)",
+    "substantivo; parente de \"converter\" e \"conversão\"",
+    "adjetivo; parente de \"adversário\""
+   ],
+   "leques": {
+    "universo": [
+     "discurso",
+     "percurso",
+     "perverso",
+     "submerso"
+    ],
+    "verso": [
+     "terso",
+     "torso",
+     "dorso",
+     "curso"
+    ],
+    "converso": [
+     "disperso",
+     "concurso",
+     "perverso",
+     "submerso"
+    ],
+    "adverso": [
+     "inverso",
+     "diverso",
+     "obverso",
+     "anverso"
+    ]
+   },
+   "trechos": [
+    "conjunto de tudo o que existe",
+    "linha de poema",
+    "aquele que mudou de crença",
+    "hostil"
+   ],
+   "verbetes": {
+    "discurso": "falação",
+    "percurso": "espaço percorrido",
+    "perverso": "que tem má índole",
+    "submerso": "diz-se de algo que está completamente debaixo d'água",
+    "terso": "que se apresenta puro, limpo, sem manchas",
+    "torso": "conjunto constituído pelas espáduas, pelo tórax e pela parte superior do abdome",
+    "dorso": "costas",
+    "curso": "conjunto de disciplinas onde alunos se matriculam para aprender um determinado tema",
+    "disperso": "que não está em lugar determinado",
+    "concurso": "ato de concorrer",
+    "inverso": "contrário; oposto (no sentido, na ordem, etc)",
+    "diverso": "diferente, variado, que há diversidade",
+    "obverso": "o mesmo que anverso",
+    "anverso": "face de moeda ou medalha em que aparece a efígie ou emblema"
+   },
+   "rima": "erso"
+  },
+  {
+   "id": 10,
+   "autor": "Redação do Tintim",
+   "descricao": "A promessa feita à divindade pelo fiel desconhecido vem de muito longe.",
+   "frase": "[O] voto [do] devoto ignoto [é] remoto.",
+   "glossario": {
+    "voto": "promessa solene feita a Deus (também o sufrágio numa eleição).",
+    "ignoto": "desconhecido, obscuro, de quem pouco se sabe.",
+    "remoto": "distante no tempo ou no espaço; longínquo."
+   },
+   "pistas": [
+    "substantivo; do latim votum, \"promessa\"",
+    "substantivo; parente de \"devoção\"",
+    "adjetivo; i- + gnotus, \"conhecido\"; parente de \"ignorar\"",
+    "adjetivo; do latim remotus, \"afastado\""
+   ],
+   "leques": {
+    "voto": [
+     "moto",
+     "roto",
+     "coto",
+     "loto"
+    ],
+    "devoto": [
+     "arroto",
+     "esgoto",
+     "laroto",
+     "cajoto"
+    ],
+    "ignoto": [
+     "maroto",
+     "zigoto",
+     "mocotó",
+     "garoto"
+    ],
+    "remoto": [
+     "piloto",
+     "gaioto",
+     "cafoto",
+     "ceroto"
+    ]
+   },
+   "trechos": [
+    "promessa feita à divindade",
+    "fiel",
+    "desconhecido",
+    "vem de muito longe"
+   ],
+   "verbetes": {
+    "moto": "ato ou efeito de mover; movimento",
+    "roto": "com buraco, que verte",
+    "coto": "que está sem dedos, sem mãos, maneta",
+    "loto": "o mesmo que lótus",
+    "arroto": "gases que saem do estômago pela boca com ruído",
+    "esgoto": "cano ou orifício para dar vazão a qualquer líquido",
+    "laroto": "fome canina",
+    "cajoto": "pau recurvado na ponta a jeito de cajado usado em certos jogos",
+    "maroto": "esperto",
+    "zigoto": "célula que resulta da fusão dos gametas, origem de um novo ser",
+    "mocotó": "alimento feito de pata bovina",
+    "garoto": "travesso; brincalhão; brejeiro",
+    "piloto": "que é feito em caráter preliminar, para testar ou servir como protótipo",
+    "gaioto": "gaio, ave da família dos corvídeos (Garrulus glandarius)",
+    "cafoto": "latrina, sentina ou vala de dejetos; cafofo.",
+    "ceroto": "o mesmo que cerato: unguento à base de cera e óleo"
+   },
+   "rima": "oto"
+  }
+ ],
+ "_comoEditarV3": "Versão 3: 'pistas' (1º degrau da dica, uma por palavra plena, na ordem da frase). Como na v2: cada desafio tem 'leques' (palavra da frase -> 2 a 4 opções falsas com a mesma terminação e o mesmo número de letras; o jogo junta a resposta), 'trechos' (parte da descrição de cada palavra plena, na ordem da frase), 'verbetes' (definições curtas das opções falsas, geradas do dicionário) e 'rima' (terminação comum, calculada). Gere com: python3 v3/ferramentas/gerar_desafios.py"
+}

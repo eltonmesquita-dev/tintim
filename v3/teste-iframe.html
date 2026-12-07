@@ -1,0 +1,6 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Teste de iframe — Tintim v3</title></head>
+<body style="margin:0;background:#ddd;font-family:sans-serif">
+<p style="text-align:center;padding:1rem">Página hospedeira simulada (teste de embutir via iframe)</p>
+<iframe id="tintim" src="./" title="Tintim v3" style="display:block;margin:0 auto;width:100%;max-width:720px;height:900px;border:0" allow="clipboard-write; web-share"></iframe>
+<script>addEventListener('message',function(e){if(e.data&&e.data.tipo==='tintim:altura')document.getElementById('tintim').style.height=e.data.altura+'px';});</script>
+</body></html>
